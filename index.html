@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>FLORIUM – оптовый каталог цветов</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: #0f172a;
+      --panel-soft: #111827;
+      --accent: #22c55e;
+      --accent-soft: #16a34a;
+      --danger: #ef4444;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius: 18px;
+      --shadow: 0 22px 45px rgba(0,0,0,.6);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: conic-gradient(from 210deg, #22c55e, #a855f7, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(34,197,94,.5);
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: .06em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 320px;
+      line-height: 1.4;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,.4);
+      color: #e5e7eb;
+      background: linear-gradient(120deg, rgba(15,23,42,.9), rgba(15,23,42,.6));
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0,2.1fr) minmax(0,1.1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* left column */
+
+    .filters {
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 65%);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      border: 1px solid rgba(148,163,184,.3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filters-title {
+      font-size: 13px;
+      color: var(--muted);
+      margin-right: 8px;
+      align-self: center;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: .18s ease;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      border-color: rgba(34,197,94,.7);
+      color: #e5e7eb;
+    }
+
+    .chip.active {
+      background: linear-gradient(120deg, var(--accent-soft), var(--accent));
+      color: #022c22;
+      border-color: transparent;
+      box-shadow: 0 10px 25px rgba(34,197,94,.45);
+      font-weight: 600;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, #111827 0, #020617 70%);
+      border-radius: var(--radius);
+      border: 1px solid rgba(15,23,42,.9);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(34,197,94,.12) 0, transparent 50%);
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    .card-img {
+      position: relative;
+      overflow: hidden;
+      height: 150px;
+      background: #020617;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform .35s ease, filter .35s ease;
+      filter: saturate(1.05);
+    }
+
+    .card:hover .card-img img {
+      transform: scale(1.06);
+      filter: saturate(1.12);
+    }
+
+    .card-body {
+      padding: 10px 12px 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,.5);
+      color: var(--muted);
+      background: rgba(15,23,42,.8);
+    }
+
+    .price {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .price strong { color: var(--accent); }
+
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* right column */
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      background: radial-gradient(circle at top right, #020617 0, #020617 55%);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      border: 1px solid rgba(30,64,175,.6);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background:
+        radial-gradient(circle at top right, rgba(59,130,246,.18), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(34,197,94,.14), transparent 55%);
+      opacity: .9;
+      pointer-events: none;
+    }
+
+    .panel > * { position: relative; z-index: 1; }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .panel p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0;
+    }
+
+    .list {
+      padding-left: 16px;
+      margin: 6px 0;
+    }
+
+    .list li {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .cta-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--accent-soft), var(--accent));
+      border: none;
+      color: #022c22;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 18px 38px rgba(34,197,94,.5);
+    }
+
+    .cta-btn span {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .subpill {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.95);
+      border: 1px solid rgba(148,163,184,.4);
+      margin-top: 4px;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+
+    .price-table th,
+    .price-table td {
+      font-size: 11px;
+      padding: 4px 6px;
+      text-align: left;
+    }
+
+    .price-table th {
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(148,163,184,.35);
+    }
+
+    .price-table td {
+      border-bottom: 1px solid rgba(15,23,42,.9);
+    }
+
+    .price-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .contact-main {
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .contact-main strong {
+      color: #e5e7eb;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo">F</div>
+        <div>
+          <div class="brand-title">FLORIUM</div>
+          <div class="brand-sub">Оптовые поставки с плантаций</div>
+        </div>
+      </div>
+      <div class="tagline">
+        Каталог живых фото по ключевым позициям: эустома, гербера, гвоздика,
+        альстромерия, хризантема бигуди, матиолла. Прайс – ориентир по МСК.
+      </div>
+    </header>
+
+    <div class="pill-row">
+      <div class="pill">📍 Регион: Москва и область</div>
+      <div class="pill">📦 Работаем по пакингу, коробки не дербаним</div>
+      <div class="pill">♻️ Списание только по фото/видео утилизации</div>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT -->
+      <div>
+        <div class="filters">
+          <div class="filters-title">Ассортимент:</div>
+          <button class="chip active" data-filter="all">Все позиции</button>
+          <button class="chip" data-filter="eustoma">Эустома</button>
+          <button class="chip" data-filter="gerbera">Гербера</button>
+          <button class="chip" data-filter="carnation">Гвоздика</button>
+          <button class="chip" data-filter="alstroemeria">Альстромерия</button>
+          <button class="chip" data-filter="chrysanthemum">Хризантема</button>
+          <button class="chip" data-filter="matthiola">Матиолла</button>
+        </div>
+
+        <div class="cards" id="cards">
+          <!-- ЭУСТОМА -->
+          <article class="card" data-cat="eustoma">
+            <div class="card-img">
+              <!-- заменишь src на свою фотку -->
+              <img src="img/eustoma-white.jpg" alt="Эустома белая" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Эустома белая</div>
+              <div class="card-sub">Эустома букетная, премиальное качество</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 300 стеблей</div>
+                <div class="badge">Длина: 60–70 см</div>
+              </div>
+              <div class="price">
+                Себестоимость: <strong>≈80 ₽</strong> · Рекомендовано МСК: <strong>≈120 ₽</strong>
+              </div>
+              <div class="note">
+                Белая махровая эустома с плотной головкой. Садится как в моно, так и в любые
+                миксы. Живые фото с теплиц и поставок по запросу.
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="eustoma">
+            <div class="card-img">
+              <img src="img/eustoma-peach-mix.jpg" alt="Эустома персик/розовый микс" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Эустома персик / розовый микс</div>
+              <div class="card-sub">Нежные персиково-розовые оттенки</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 300 стеблей</div>
+                <div class="badge">Микс по цвету</div>
+              </div>
+              <div class="price">
+                Рекомендовано по МСК: <strong>от 120 ₽</strong> за стебель
+              </div>
+              <div class="note">
+                Топовая позиция под свадебные и нежные букеты. В коробке собранный микс по
+                тёплым оттенкам.
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="eustoma">
+            <div class="card-img">
+              <img src="img/eustoma-ruffle.jpg" alt="Эустома махровая" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Эустома махровая (рюш)</div>
+              <div class="card-sub">Рюшевый край, крупная голова</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 300 стеблей</div>
+                <div class="badge">Длина: 60–70 см</div>
+              </div>
+              <div class="price">
+                Рекомендовано по МСК: <strong>≈120 ₽</strong> за стебель
+              </div>
+              <div class="note">
+                Эффектная, объёмная эустома. Делает букет визуально дороже, подходит под
+                премиальные сборки.
+              </div>
+            </div>
+          </article>
+
+          <!-- ГЕРБЕРА -->
+          <article class="card" data-cat="gerbera">
+            <div class="card-img">
+              <img src="img/gerbera-mix-box.jpg" alt="Гербера микс" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Гербера микс (коробка)</div>
+              <div class="card-sub">Жёлтая, красная, розовая, кремовая</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 60 стеблей</div>
+                <div class="badge">Длинная ножка</div>
+              </div>
+              <div class="price">
+                Себестоимость: <strong>40 ₽</strong> · МСК: <strong>≈60 ₽</strong>
+              </div>
+              <div class="note">
+                Плотная голова, ровная сортировка. Рабочий микс под витрину и моно-букеты.
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="gerbera">
+            <div class="card-img">
+              <img src="img/gerbera-yellow.jpg" alt="Гербера жёлтая" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Гербера жёлтая</div>
+              <div class="card-sub">Солнечный моно-цвет</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 60 стеблей</div>
+                <div class="badge">Отбор</div>
+              </div>
+              <div class="price">
+                Рекомендовано по МСК: <strong>≈60 ₽</strong> за стебель
+              </div>
+              <div class="note">
+                Классика витрины. Собирается и как моно-букет, и как акцент в сборных.
+              </div>
+            </div>
+          </article>
+
+          <!-- ГВОЗДИКА -->
+          <article class="card" data-cat="carnation">
+            <div class="card-img">
+              <img src="img/carnation-red.jpg" alt="Гвоздика красная" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Гвоздика красная</div>
+              <div class="card-sub">Плотная головка, классический цвет</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 800 стеблей</div>
+                <div class="badge">Длина: 60 см</div>
+              </div>
+              <div class="price">
+                Себестоимость: <strong>31 ₽</strong> · МСК: <strong>34–35 ₽</strong>
+              </div>
+              <div class="note">
+                Основная позиция на массовые даты. Хорошая выровненная коробка.
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="carnation">
+            <div class="card-img">
+              <img src="img/carnation-edge.jpg" alt="Гвоздика каймовая" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Гвоздика каймовая</div>
+              <div class="card-sub">Двухцветный край лепестка</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 800 стеблей</div>
+                <div class="badge">Длина: 60 см</div>
+              </div>
+              <div class="price">
+                МСК: <strong>34–35 ₽</strong> за стебель
+              </div>
+              <div class="note">
+                Даёт фактуру и цвет в авторских букетах. Есть разные сочетания оттенков.
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="carnation">
+            <div class="card-img">
+              <img src="img/carnation-mix.jpg" alt="Гвоздика микс" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Гвоздика микс</div>
+              <div class="card-sub">Красная, жёлтая, зелёная, фиолетовая и др.</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 800 стеблей</div>
+                <div class="badge">Микс по цветам</div>
+              </div>
+              <div class="price">
+                МСК: <strong>34–35 ₽</strong> за стебель
+              </div>
+              <div class="note">
+                Готовый разноцветный микс под работу салона. Можно собирать любые связки.
+              </div>
+            </div>
+          </article>
+
+          <!-- АЛЬСТРОМЕРИЯ -->
+          <article class="card" data-cat="alstroemeria">
+            <div class="card-img">
+              <img src="img/alstroemeria-80.jpg" alt="Альстромерия 80 см" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Альстромерия 80 см отборная</div>
+              <div class="card-sub">Крупный бутон, высокая ножка</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 400 стеблей</div>
+                <div class="badge">Микс / подбор цвета</div>
+              </div>
+              <div class="price">
+                Себестоимость: <strong>40 ₽</strong> · Рекомендовано МСК: <strong>от 50 ₽</strong>
+              </div>
+              <div class="note">
+                Сильная рабочая позиция. Коробки миксом, по запросу можно собрать ближе к нужным цветам.
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="alstroemeria">
+            <div class="card-img">
+              <img src="img/alstroemeria-60.jpg" alt="Альстромерия 60 см" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Альстромерия 60 см</div>
+              <div class="card-sub">Оптимальное соотношение цена/качество</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 500 стеблей</div>
+                <div class="badge">Микс</div>
+              </div>
+              <div class="price">
+                Себестоимость: <strong>30 ₽</strong> · Рекомендовано МСК: <strong>35–40 ₽</strong>
+              </div>
+              <div class="note">
+                Подходит для потока в магазинах, где важен чек и скорость оборачиваемости.
+              </div>
+            </div>
+          </article>
+
+          <!-- ХРИЗАНТЕМА -->
+          <article class="card" data-cat="chrysanthemum">
+            <div class="card-img">
+              <img src="img/chry-white.jpg" alt="Хризантема бигуди белая" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Хризантема бигуди белая</div>
+              <div class="card-sub">Крупный белый шар</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 120 стеблей</div>
+                <div class="badge">Длина: 70 см</div>
+              </div>
+              <div class="price">
+                Себестоимость: <strong>70 ₽</strong> · МСК: <strong>≈100 ₽</strong>
+              </div>
+              <div class="note">
+                Долгостойкая, держит форму и цвет. Подходит под моно-букеты и траур.
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="chrysanthemum">
+            <div class="card-img">
+              <img src="img/chry-violet.jpg" alt="Хризантема бигуди фиолетовая" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Хризантема бигуди фиолетовая</div>
+              <div class="card-sub">Модный цвет, высокий спрос</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 120 стеблей</div>
+                <div class="badge">Отбор</div>
+              </div>
+              <div class="price">
+                МСК: <strong>≈110 ₽</strong> за стебель
+              </div>
+              <div class="note">
+                Одно из самых эффектных решений. Часто забирают коробками.
+              </div>
+            </div>
+          </article>
+
+          <!-- МАТИОЛЛА -->
+          <article class="card" data-cat="matthiola">
+            <div class="card-img">
+              <img src="img/matthiola-white.jpg" alt="Матиолла белая" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Матиолла белая</div>
+              <div class="card-sub">Ароматная, даёт объём в букетах</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 200 стеблей</div>
+                <div class="badge">Длина: 60–70 см</div>
+              </div>
+              <div class="price">
+                Себестоимость: <strong>75 ₽</strong> · МСК: <strong>≈95 ₽</strong>
+              </div>
+              <div class="note">
+                Чистый белый цвет, хорошо идёт как в монобукетах, так и в миксах.
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-cat="matthiola">
+            <div class="card-img">
+              <img src="img/matthiola-mix.jpg" alt="Матиолла микс" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">Матиолла бело-фиолетовый микс</div>
+              <div class="card-sub">Готовый цветовой ряд</div>
+              <div class="badge-row">
+                <div class="badge">Пакинг: 200 стеблей</div>
+                <div class="badge">Микс</div>
+              </div>
+              <div class="price">
+                МСК: <strong>≈95 ₽</strong> за стебель
+              </div>
+              <div class="note">
+                Комфортный микс по цветам под любую витрину. Аромат и фактура продают сами себя.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-title">Условия работы</div>
+          <p>Кратко по основным моментам:</p>
+          <ul class="list">
+            <li>Работаем <strong>по пакингу</strong>, коробки не делим.</li>
+            <li>Альстромерия, эустома, матиолла — с собственных плантаций.</li>
+            <li>Цвет: чаще всего <strong>микс</strong>, можем собирать ближе к нужной гамме.</li>
+            <li>Списание только при фото/видео утилизации цветка.</li>
+          </ul>
+          <span class="subpill">Детали обсуждаем индивидуально по запросу</span>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Прайс (ориентир по МСК)</div>
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Позиция</th>
+                <th>Пакинг</th>
+                <th>≈ Цена / шт</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Альстромерия 80 см</td>
+                <td>400 стеблей</td>
+                <td>от 50 ₽</td>
+              </tr>
+              <tr>
+                <td>Альстромерия 60 см</td>
+                <td>500 стеблей</td>
+                <td>35–40 ₽</td>
+              </tr>
+              <tr>
+                <td>Гербера</td>
+                <td>60 стеблей</td>
+                <td>≈60 ₽</td>
+              </tr>
+              <tr>
+                <td>Эустома букетная</td>
+                <td>300 стеблей</td>
+                <td>≈120 ₽</td>
+              </tr>
+              <tr>
+                <td>Матиолла</td>
+                <td>200 стеблей</td>
+                <td>≈95 ₽</td>
+              </tr>
+              <tr>
+                <td>Гвоздика</td>
+                <td>800 стеблей</td>
+                <td>34–35 ₽</td>
+              </tr>
+              <tr>
+                <td>Хризантема бигуди</td>
+                <td>120 стеблей</td>
+                <td>100–110 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><i>Актуальные цены и наличие фиксируем в момент заказа.</i></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Контакты FLORIUM</div>
+          <div class="contact-label">для оптовых закупок</div>
+          <div class="contact-main">
+            WhatsApp / Telegram: <strong>+7&nbsp;XXX&nbsp;XXX-XX-XX</strong>
+          </div>
+          <p>Напишите город, интересующие позиции и объёмы — пришлём актуальный прайс и фото с отгрузки.</p>
+          <button class="cta-btn">
+            <span>💬</span> Запросить актуальный прайс
+          </button>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      FLORIUM · живые поставки с плантаций · Москва и область
+    </footer>
+  </div>
+
+  <script>
+    // простой фильтр по категориям
+    const chips = document.querySelectorAll(".chip");
+    const cards = document.querySelectorAll(".card");
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const filter = chip.dataset.filter;
+        chips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+
+        cards.forEach(card => {
+          const cat = card.dataset.cat;
+          if (filter === "all" || filter === cat) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
